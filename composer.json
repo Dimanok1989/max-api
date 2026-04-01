@@ -1,0 +1,22 @@
+{
+    "name": "kolgaev/max-api",
+    "version": "1.0.0",
+    "description": "API-клиент мессенджера Мах",
+    "require": {
+        "php": "^8.2",
+        "guzzlehttp/guzzle": "^7.10",
+        "illuminate/collections": "^12.0"
+    },
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Kolgaev\\Max\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Dimanok1989",
+            "email": "kolgaev@gmail.com"
+        }
+    ]
+}
