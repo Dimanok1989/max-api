@@ -21,7 +21,7 @@ enum ChatAdminPermission: string
 
     public function description()
     {
-        return match($this) {
+        return match ($this) {
             static::read_all_messages => 'Читать все сообщения',
             static::add_remove_members => 'Добавлять/удалять участников',
             static::add_admins => 'Добавлять администраторов',
