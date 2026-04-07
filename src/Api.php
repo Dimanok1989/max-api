@@ -8,7 +8,8 @@ class Api
 {
     use Methods\Bots,
         Methods\Messages,
-        Methods\Subscriptions;
+        Methods\Subscriptions,
+        Methods\Upload;
 
     /**
      * Http клиент API
@@ -42,5 +43,10 @@ class Api
         }
 
         throw new Error("Вызван несуществующий метод MAX API [$name]");
+    }
+
+    public static function normalizeParams(array $params)
+    {
+        return collect($params)->filter()->all();
     }
 }
