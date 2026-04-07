@@ -44,9 +44,4 @@ class Api
 
         throw new Error("Вызван несуществующий метод MAX API [$name]");
     }
-
-    public static function normalizeParams(array $params)
-    {
-        return collect($params)->filter()->all();
-    }
 }

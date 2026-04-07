@@ -35,7 +35,7 @@ final class Client
     /**
      * Отправляет GET запрос
      */
-    public function get(string $uri, array $params = [])
+    public function get(string $uri, array $params = [],)
     {
         return $this->request('GET', $uri, ['query' => $params]);
     }
@@ -49,12 +49,36 @@ final class Client
     }
 
     /**
+     * Отправляет PUT запрос
+     */
+    public function put(string $uri, array $params = [])
+    {
+        return $this->request('PUT', $uri, ['json' => $params]);
+    }
+
+    /**
      * Отправляет DELETE запрос
      */
     public function delete(string $uri, array $params = [])
     {
+        parse_str(explode("?", $uri)[1] ?? "", $query);
+
+        if (!empty($query)) {
+            $params = [...$params, ...$query];
+        }
+
         return $this->request('DELETE', $uri, ['query' => $params]);
     }
+
+    // private function parseQuery($uri)
+    // {
+    //     $data = explode("?", $uri);
+    //     parse_str($data[1] ?? "", $query);
+    //     return [
+    //         'uri' => $data[0] ?? $uri,
+    //         'query' => $query,
+    //     ];
+    // }
 
     /**
      * Отправляет запрос на сервер
