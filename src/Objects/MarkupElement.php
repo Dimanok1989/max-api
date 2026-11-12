@@ -37,4 +37,34 @@ class MarkupElement extends BaseObject
     {
         return $this->get('length');
     }
+
+    /**
+     * URL ссылки в тексте
+     * 
+     * @return null|string
+     */
+    public function getUrl(): ?string
+    {
+        return $this->get('url');
+    }
+
+    /**
+     * Ник упомянутого пользователя
+     * 
+     * @return null|string
+     */
+    public function getUserLink(): ?string
+    {
+        return $this->get('user_link');
+    }
+
+    /**
+     * Идентификатор упомянутого пользователя без ника
+     * 
+     * @return null|int
+     */
+    public function getUserId(): ?int
+    {
+        return $this->get('user_id');
+    }
 }

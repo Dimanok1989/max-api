@@ -64,12 +64,12 @@ class MessageBody extends BaseObject
      * Статистика сообщения.
      * Возвращается только для постов в каналах
      * 
-     * @return null|string
+     * @return null|\Kolgaev\Max\Objects\MessageStat
      */
-    public function getStat(): ?string
+    public function getStat(): ?MessageStat
     {
-        return ($sender = $this->get('stat'))
-            ? new User($sender)
+        return ($stat = $this->get('stat'))
+            ? new MessageStat($stat)
             : null;
     }
 

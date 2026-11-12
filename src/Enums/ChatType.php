@@ -7,13 +7,16 @@ namespace Kolgaev\Max\Enums;
  */
 enum ChatType: string
 {
+    case dialog = 'dialog';
     case chat = 'chat';
+    case channel = 'channel';
 
     public function name()
     {
         return match ($this) {
-            static::chat => 'Групповой чат.',
-            default => $this->name
+            static::dialog => 'Диалог',
+            static::chat => 'Групповой чат',
+            static::channel => 'Канал',
         };
     }
 }

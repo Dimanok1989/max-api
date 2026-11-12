@@ -5,12 +5,14 @@ namespace Kolgaev\Max\Objects;
 class Updates extends BaseObject
 {
     /**
-     * @return \Kolgaev\Max\Enums\Update[]
+     * Страница обновлений
+     * 
+     * @return \Kolgaev\Max\Objects\Update[]
      */
     public function getUpdates(): array
     {
-        return collect($this->get('update_type', ''))
-            ->map(fn($i) => new Update($i))
+        return collect($this->get('updates'))
+            ->map(fn($update) => new Update($update))
             ->all();
     }
 

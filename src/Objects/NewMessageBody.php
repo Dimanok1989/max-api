@@ -38,11 +38,21 @@ class NewMessageBody extends BaseObject
      * 
      * @return null|\Kolgaev\Max\Objects\NewMessageLink
      */
-    public function getType(): ?NewMessageLink
+    public function getLink(): ?NewMessageLink
     {
         return ($data = $this->get('link'))
             ? new NewMessageLink($data)
             : null;
+    }
+
+    /**
+     * @return null|\Kolgaev\Max\Objects\NewMessageLink
+     * 
+     * @deprecated Используйте getLink()
+     */
+    public function getType(): ?NewMessageLink
+    {
+        return $this->getLink();
     }
 
     /**

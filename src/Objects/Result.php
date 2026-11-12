@@ -21,7 +21,7 @@ class Result extends BaseObject
      */
     public function getSuccess(): bool
     {
-        return (bool)$this->get('url');
+        return (bool)$this->get('success');
     }
 
     /**
@@ -32,5 +32,15 @@ class Result extends BaseObject
     public function getMessage(): ?string
     {
         return $this->get('message');
+    }
+
+    /**
+     * Код ошибки в формате `some.error`
+     * 
+     * @return null|string
+     */
+    public function getCode(): ?string
+    {
+        return $this->get('code');
     }
 }

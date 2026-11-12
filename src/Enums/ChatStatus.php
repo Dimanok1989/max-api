@@ -11,6 +11,7 @@ enum ChatStatus: string
     case removed = 'removed';
     case left = 'left';
     case closed = 'closed';
+    case suspended = 'suspended';
 
     public function description()
     {
@@ -19,7 +20,7 @@ enum ChatStatus: string
             static::removed => 'Бот был удалён из чата',
             static::left => 'Бот покинул чат',
             static::closed => 'Чат был закрыт',
-            default => null
+            static::suspended => 'Пользователь остановил бота. Только для диалогов',
         };
     }
 }

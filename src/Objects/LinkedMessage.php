@@ -45,12 +45,24 @@ class LinkedMessage extends BaseObject
     }
 
     /**
-     * Схема, представляющая тело сообщения
+     * Тело исходного сообщения
      * 
-     * @return \Kolgaev\Max\Objects\MessageBody
+     * @return null|\Kolgaev\Max\Objects\MessageBody
      */
-    public function getRecipient(): MessageBody
+    public function getMessage(): ?MessageBody
     {
-        return new MessageBody($this->get('message'));
+        return ($message = $this->get('message'))
+            ? new MessageBody($message)
+            : null;
+    }
+
+    /**
+     * @return null|\Kolgaev\Max\Objects\MessageBody
+     * 
+     * @deprecated Используйте getMessage()
+     */
+    public function getRecipient(): ?MessageBody
+    {
+        return $this->getMessage();
     }
 }

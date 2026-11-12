@@ -7,22 +7,10 @@ use Kolgaev\Max\Objects\Message;
 use Kolgaev\Max\Objects\NewMessageBody;
 use Kolgaev\Max\Objects\NewMessageLink;
 use Kolgaev\Max\Objects\Result;
+use Kolgaev\Max\Objects\VideoAttachmentDetails;
 
 trait Messages
 {
-    /**
-     * Формирует параметры для запроса
-     * 
-     * @param array
-     * @return array
-     */
-    private function createParams(array $params): array
-    {
-        return collect($params)
-            ->filter(fn($i) => !is_null($i))
-            ->all();
-    }
-
     /**
      * Получение сообщений
      * 
@@ -31,6 +19,8 @@ trait Messages
      * @param null|int $from Время начала для запрашиваемых сообщений (в формате Unix timestamp)
      * @param null|int $to Время окончания для запрашиваемых сообщений (в формате Unix timestamp)
      * @param null|int $count Максимальное количество сообщений в ответе (от 1 до 100)
+     * @param null|int $before Сообщения до указанного Unix-времени в миллисекундах
+     * @param null|int $after Сообщения после указанного Unix-времени в миллисекундах
      * @return \Illuminate\Support\Collection<int,\Kolgaev\Max\Objects\Message>
      * 
      * @see https://dev.max.ru/docs-api/methods/GET/messages
@@ -41,6 +31,8 @@ trait Messages
         ?int $from = null,
         ?int $to = null,
         ?int $count = null,
+        ?int $before = null,
+        ?int $after = null,
     ) {
 
         $params = $this->createParams([
@@ -49,6 +41,8 @@ trait Messages
             'from' => $to, // Время начала и окончания перепутаны на сервере МАХ
             'to' => $from, // Время начала и окончания перепутаны на сервере МАХ
             'count' => $count,
+            'before' => $before,
+            'after' => $after,
         ]);
 
         return collect($this->get("messages", $params)['messages'] ?? [])
@@ -111,9 +105,9 @@ trait Messages
             'format' => $format ? $format->value : null,
         ]);
 
-        return new Message(
-            $this->post("messages?" . $query, $params)
-        );
+        $response = $this->post("messages?" . $query, $params);
+
+        return new Message($response['message'] ?? $response);
     }
 
     /**
@@ -178,16 +172,14 @@ trait Messages
      * Получает информацию о видео
      * 
      * @param string $videoToken
-     * @return \Illuminate\Support\Collection
+     * @return \Kolgaev\Max\Objects\VideoAttachmentDetails
      * 
      * @see https://dev.max.ru/docs-api/methods/GET/videos/-videoToken-
-     * 
-     * @todo Добавить объект Video
      */
     public function getVideo(string $videoToken)
     {
-        return collect(
-            $this->get("/videos/{$videoToken}")
+        return new VideoAttachmentDetails(
+            $this->get("videos/{$videoToken}")
         );
     }
 
@@ -200,6 +192,7 @@ trait Messages
      * @param string $callbackId
      * @param null|\Kolgaev\Max\Objects\NewMessageBody $message
      * @param null|string $notification
+     * @param null|bool $disableLinkPreview Если true, сервер не создаёт превью ссылок
      * @return \Kolgaev\Max\Objects\Result
      * 
      * @see https://dev.max.ru/docs-api/methods/POST/answers
@@ -207,10 +200,14 @@ trait Messages
     public function answer(
         string $callbackId,
         ?NewMessageBody $message = null,
-        ?string $notification = null
+        ?string $notification = null,
+        ?bool $disableLinkPreview = null,
     ) {
 
-        $query = http_build_query(['callback_id' => $callbackId]);
+        $query = http_build_query($this->createParams([
+            'callback_id' => $callbackId,
+            'disable_link_preview' => $disableLinkPreview,
+        ]));
 
         $params = $this->createParams([
             'message' => $message?->toArray(),
@@ -218,7 +215,7 @@ trait Messages
         ]);
 
         return new Result(
-            $this->post("messages?" . $query, $params)
+            $this->post("answers?" . $query, $params)
         );
     }
 }

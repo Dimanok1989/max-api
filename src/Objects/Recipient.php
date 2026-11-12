@@ -35,4 +35,14 @@ class Recipient extends BaseObject
     {
         return (int)$this->get('user_id');
     }
+
+    /**
+     * Идентификатор поста, к которому оставлен комментарий
+     * 
+     * @return null|string
+     */
+    public function getPostId(): ?string
+    {
+        return $this->get('post_id');
+    }
 }

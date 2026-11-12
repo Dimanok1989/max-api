@@ -7,6 +7,8 @@ use Error;
 class Api
 {
     use Methods\Bots,
+        Methods\Chats,
+        Methods\Comments,
         Methods\Messages,
         Methods\Subscriptions,
         Methods\Upload;
@@ -43,5 +45,18 @@ class Api
         }
 
         throw new Error("Вызван несуществующий метод MAX API [$name]");
+    }
+
+    /**
+     * Оставляет только переданные параметры
+     * 
+     * @param array $params
+     * @return array
+     */
+    protected function createParams(array $params): array
+    {
+        return collect($params)
+            ->filter(fn($i) => !is_null($i))
+            ->all();
     }
 }

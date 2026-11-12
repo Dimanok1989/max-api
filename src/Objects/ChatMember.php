@@ -41,7 +41,17 @@ class ChatMember extends User
      */
     public function getJoinTime(): int
     {
-        return (bool)$this->get('join_time');
+        return (int)$this->get('join_time');
+    }
+
+    /**
+     * Время последней активности в чате или канале, Unix-время в миллисекундах
+     * 
+     * @return null|int
+     */
+    public function getLastAccessTime(): ?int
+    {
+        return $this->get('last_access_time');
     }
 
     /**

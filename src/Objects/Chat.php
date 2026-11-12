@@ -158,6 +158,17 @@ class Chat extends BaseObject
     }
 
     /**
+     * Количество сообщений.
+     * Есть у групповых чатов и каналов, отсутствует у диалогов
+     * 
+     * @return null|int
+     */
+    public function getMessagesCount(): ?int
+    {
+        return $this->get('messages_count');
+    }
+
+    /**
      * Закреплённое сообщение в чате (возвращается только при запросе конкретного чата)
      * 
      * @return null|\Kolgaev\Max\Objects\Message

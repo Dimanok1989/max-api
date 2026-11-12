@@ -27,10 +27,20 @@ class Subscription extends BaseObject
     /**
      * Типы обновлений, на которые подписан бот
      * 
-     * @return string
+     * @return array
+     */
+    public function getUpdateTypes(): array
+    {
+        return collect($this->get('update_types'))->all();
+    }
+
+    /**
+     * @return array
+     * 
+     * @deprecated Используйте getUpdateTypes()
      */
     public function getDescription(): array
     {
-        return collect($this->get('update_types'))->all();
+        return $this->getUpdateTypes();
     }
 }

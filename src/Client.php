@@ -7,7 +7,7 @@ use GuzzleHttp\Client as GuzzleHttp;
 final class Client
 {
     /** @var string Базовая ссылка API сервера */
-    public const BASE_BOT_URL = 'https://platform-api.max.ru/';
+    public const BASE_BOT_URL = 'https://platform-api2.max.ru/';
 
     /**
      * Клиент взаимодействия с сервером API
@@ -57,6 +57,37 @@ final class Client
     }
 
     /**
+     * Отправляет PATCH запрос
+     */
+    public function patch(string $uri, array $params = [])
+    {
+        return $this->request('PATCH', $uri, ['json' => $params]);
+    }
+
+    /**
+     * Загружает файл multipart-запросом на URL, полученный из POST /uploads
+     * 
+     * @param string $url
+     * @param string $path
+     * @param null|string $filename
+     * @return array
+     */
+    public function uploadFile(string $url, string $path, ?string $filename = null)
+    {
+        $response = $this->http->request('POST', $url, [
+            'multipart' => [
+                [
+                    'name' => 'data',
+                    'contents' => fopen($path, 'r'),
+                    'filename' => $filename ?? basename($path),
+                ],
+            ],
+        ]);
+
+        return json_decode($response->getBody(), true) ?? [];
+    }
+
+    /**
      * Отправляет DELETE запрос
      */
     public function delete(string $uri, array $params = [])
@@ -100,6 +131,7 @@ final class Client
             $exception = match ($status) {
                 400 => Exceptions\BadRequestException::class,
                 401 => Exceptions\UnauthorizedException::class,
+                403 => Exceptions\ForbiddenException::class,
                 404 => Exceptions\NotFoundException::class,
                 405 => Exceptions\MethodNotAllowedException::class,
                 429 => Exceptions\TooManyRequestsException::class,
